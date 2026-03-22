@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Advocacy Tool UI Diagram</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body { 
+    font-family: 'Segoe UI', sans-serif; 
+    /* Professional gradient background */
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+    display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; 
+    color: #fff;
+  }
+  h1 { margin-bottom: 10px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+  p { color: #ecf0f1; margin-bottom: 30px; font-weight: 300; }
+  
+  #diagram-container { 
+    position: relative; width: 800px; height: 600px; 
+    background: rgba(255, 255, 255, 0.95); /* Glassy white */
+    border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); 
+    overflow: hidden;
+  }
+  
+  /* Grid Pattern Background for Diagram */
+  #diagram-container::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(#bdc3c7 1px, transparent 1px);
+    background-size: 20px 20px; opacity: 0.5; z-index: 0;
+  }
+  
+  .node {
+    position: absolute;
+    width: 150px;
+    height: 80px;
+    background: linear-gradient(135deg, #3498db, #2980b9); /* Gradient nodes */
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column; /* Stack icon and text */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: 14px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .node i { font-size: 24px; margin-bottom: 5px; opacity: 0.9; }
+  
+  .node:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 12px 25px rgba(0,0,0,0.3); }
+  
+  .node.center { 
+    background: linear-gradient(135deg, #2c3e50, #34495e); 
+    width: 180px; height: 110px; font-size: 16px; 
+    left: 310px; top: 245px; z-index: 10; 
+    border: 2px solid #ecf0f1; 
+  }
+  
+  /* Satellite positions */
+  .node.pos-login { left: 50px; top: 50px; background: linear-gradient(135deg, #e74c3c, #c0392b); } 
+  .node.pos-create { left: 600px; top: 50px; background: linear-gradient(135deg, #9b59b6, #8e44ad); } 
+  .node.pos-form { left: 50px; top: 470px; background: linear-gradient(135deg, #2ecc71, #27ae60); } 
+  .node.pos-backend { left: 600px; top: 470px; background: linear-gradient(135deg, #f1c40f, #f39c12); } 
+  .node.pos-admin { left: 325px; top: 50px; background: linear-gradient(135deg, #1abc9c, #16a085); } 
+  
+  svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  line { stroke: #7f8c8d; stroke-width: 2; stroke-dasharray: 8 4; animation: dash 1s linear infinite; }
+  
+  @keyframes dash {
+    to { stroke-dashoffset: -12; }
+  }
+
+  /* Modal styles */
+  #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+  #modal-content { background: white; padding: 25px; border-radius: 8px; width: 450px; max-width: 90%; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: fadeIn 0.3s; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  
+  #close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #aaa; transition: color 0.2s; }
+  #close-btn:hover { color: #e74c3c; }
+  
+  #modal-title { margin-top: 0; color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; display: inline-block; }
+  #modal-desc { line-height: 1.6; color: #555; margin-top: 15px; }
+  .code-ref { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e; font-size: 0.9em; border: 1px solid #e1e1e1; }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Advocacy Tool UI Flow</h1>
+<p>Click on any module below to view implementation details.</p>
+
+<div id="diagram-container">
+  <svg>
+    <defs>
+      <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6" />
+      </marker>
+    </defs>
+    <line x1="125" y1="90" x2="310" y2="300" marker-end="url(#arrowhead)" /> <!-- Login -> Main -->
+    <line x1="675" y1="90" x2="490" y2="300" marker-end="url(#arrowhead)" /> <!-- Create -> Main -->
+    <line x1="125" y1="510" x2="310" y2="300" marker-end="url(#arrowhead)" /> <!-- Form -> Main -->
+    <line x1="675" y1="510" x2="490" y2="300" marker-end="url(#arrowhead)" /> <!-- Backend -> Main -->
+    <line x1="400" y1="90" x2="400" y2="245" marker-end="url(#arrowhead)" /> <!-- Admin -> Main -->
+  </svg>
+
+  <div class="node center" onclick="showInfo('main')"><i class="fas fa-chart-line"></i><span>Main Window<br>(Dashboard)</span></div>
+  <div class="node pos-login" onclick="showInfo('login')"><i class="fas fa-key"></i><span>Login Window</span></div>
+  <div class="node pos-create" onclick="showInfo('create')"><i class="fas fa-plus-circle"></i><span>Create Assessment</span></div>
+  <div class="node pos-form" onclick="showInfo('form')"><i class="fas fa-clipboard-list"></i><span>Dynamic Forms</span></div>
+  <div class="node pos-backend" onclick="showInfo('backend')"><i class="fas fa-cogs"></i><span>Backend & PPT</span></div>
+  <div class="node pos-admin" onclick="showInfo('admin')"><i class="fas fa-user-shield"></i><span>Admin Panel</span></div>
+</div>
+
+<div id="modal" onclick="closeModal(event)">
+  <div id="modal-content">
+    <span id="close-btn" onclick="closeModalBtn()">&times;</span>
+    <h2 id="modal-title">Title</h2>
+    <div id="modal-desc">Description here...</div>
+  </div>
+</div>
+
+<script>
+  const data = {
+    main: {
+      title: "Main Window Dashboard",
+      desc: "The central hub of the application. From here, you can navigate to all major sections of the tool:<br><ul><li><b>Case Notes:</b> Search for cases, filter lists, and manage notes.</li><li><b>Program Management:</b> Enter and submit high-level program details.</li><li><b>Rollup:</b> View a summary of all aggregated data and responses.</li><li><b>Admin:</b> Access advanced database management tools.</li></ul>"
+    },
+    login: {
+      title: "Login Window",
+      desc: "The secure entry point for the application. Users must log in with their credentials to access the dashboard. It also includes a 'Forgot Password' feature that allows users to request a reset via email."
+    },
+    create: {
+      title: "Create Assessment Dialog",
+      desc: "A pop-up window used to start a new assessment. Here, you can upload a new carrier data file (Excel), select the assessment date, and choose the location. Once submitted, it creates a new record in the system."
+    },
+    form: {
+      title: "Dynamic Forms",
+      desc: "An interactive form used for taking notes or editing case details. The questions and fields in this form are automatically generated based on the current requirements, allowing for flexible data entry and updates."
+    },
+    backend: {
+      title: "Backend & PPT Engine",
+      desc: "The engine room of the application that runs behind the scenes. It handles:<br><ul><li>Secure connections to the database.</li><li>Reading and processing uploaded Excel files.</li><li>Automatically generating formatted PowerPoint reports based on your data.</li></ul>"
+    },
+    admin: {
+      title: "Admin Panel",
+      desc: "A restricted area accessible only to administrators. It allows for direct management of the system's data tables, enabling admins to add, update, or remove records such as carrier lists and question banks directly."
+    }
+  };
+
+  function showInfo(key) { document.getElementById('modal-title').innerHTML = data[key].title; document.getElementById('modal-desc').innerHTML = data[key].desc; document.getElementById('modal').style.display = 'flex'; }
+  function closeModal(e) { if (e.target.id === 'modal') { document.getElementById('modal').style.display = 'none'; } }
+  function closeModalBtn() { document.getElementById('modal').style.display = 'none'; }
+</script>
+
+</body>
+</html>

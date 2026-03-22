@@ -1,0 +1,12 @@
+{
+    "host" : "db25.us.dev.db.mmc.com",
+    "port" : 29100,
+    "dbname" : "MHA_Advocacy_Assessment_Database",
+    "username" : "svc-usapostgresmhadb",
+    "password" : "ckV.OJ\\kT2Nz3Eo",
+    "admin_email" : "mrigank.saxena@mercer.com; Kelsie.Stott@mercer.com; Stacy.Rudman@Mercer.com; vipin.sharma@mercer.com;",
+    "Place_Dropdown" : [
+        "Onsite",
+        "Virtual"
+    ]
+}

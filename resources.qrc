@@ -1,0 +1,35 @@
+<RCC>
+  <qresource prefix="newPrefix">
+    <file>icons/upload.png</file>
+    <file>icons/submit.png</file>
+    <file>icons/ppt.png</file>
+    <file>icons/report.png</file>
+    <file>icons/delete.png</file>
+    <file>icons/update.png</file>
+    <file>icons/admin_1.ico</file>
+    <file>icons/Database_1.ico</file>
+    <file>icons/notes_1.ico</file>
+    <file>icons/program_1.ico</file>
+    <file>icons/admin_1.png</file>
+    <file>icons/Database_1.png</file>
+    <file>icons/program_1.png</file>
+    <file>icons/notes_1.png</file>
+    <file>icons/Mercer-rgb-blue.png</file>
+    <file>icons/Mercer-rgb-blue_2020.png</file>
+    <file>icons/dropdown-svgrepo-com.svg</file>
+    <file>icons/icons8-login-page-96.png</file>
+    <file>icons/Mercer-rgb-blue_2020.png</file>
+    <file>icons/icons8-info-48.png</file>
+    <file>icons/icons8-create-50.png</file>
+    <file>icons/icons8-clear-48.png</file>
+    <file>icons/icons8-edit-60.png</file>
+    <file>icons/mercer_log.png</file>
+    <file>icons/icons8-data-backup-50.png</file>
+    <file>icons/icons8-management-48 (1).png</file>
+    <file>icons/icons8-administrator-64.png</file>
+    <file>icons/icons8-management-48.png</file>
+    <file>icons/menu-cheesburger.svg</file>
+    <file>icons/notebook-1.svg</file>
+    <file>icons/file.png</file>
+  </qresource>
+</RCC>

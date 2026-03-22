@@ -1,0 +1,23 @@
+# Slide 1 (carrier name for all)
+carrier_name: Carrier Name 
+today_date: Today Date
+
+# Slide 4
+count: Count
+start_date: Start time
+end_time: End time
+date_assmt: Date of Assmt
+
+# Slide 5
+mercer_team: Mercer Team
+carrier_team: Carrier Team
+
+# Slide 12
+total_score: Total Scoring
+
+# Slide 16
+case_id: ID
+client_name: Client Name
+call_reason: Reason
+advocate_name: Ad Name
+call_time: Duration
